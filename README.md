@@ -1,114 +1,96 @@
 # Triton by Stellium
 
-Triton is a local AI desktop app, made by Stellium, together with its own model, Triton v1. It runs on your own computer. Chats, files and pictures stay there.
+Triton is an AI app that works on real files: 3D models, CAD parts, physics and code. You say what you want. It opens the files, runs its tools one step at a time, reads the results and checks them before it says it is done.
 
-Triton v1 is a 35B-parameter Mixture-of-Experts model (about 3B active per token) with vision. It is a weight merge of open models, not a model trained from scratch. Website: https://stellium.club
+Website: https://stellium.club
 
-This repository hosts releases, documentation and issues. The app's source is not published here.
+## Made in the Triton OS app
 
-## What it does today (REV 1.0.5, v2.1.5)
+The CAD models and pictures we show are made inside the Triton OS app, not by a model on its own. Three parts work together:
 
-- **Chat.** Ask questions, send pictures, and write in English, German or Spanish. A claim checker compares what Triton says with what it really did, so it makes up fewer answers.
-- **Agents and tools.** Give Triton a goal and it uses tools to work on your files. Long tasks end with a short summary of what was done; say "continue" to go on. Triton Code shows a clear message when the model rejects a request.
-- **Workflows.** Node graphs you can build and run. Ask in chat, for example "make a workflow for colouring manga", and Triton builds it, opens it and runs it.
-- **Pictures and 3D.** Image generation and colouring, including manga colouring that keeps the original lettering and line art.
-- **CAD.** Triton plans a product, designs each part with the app's native CAD tools, checks fits, runs a stress screen and writes a bill of materials. This is early work. Plans can still contain engineering mistakes, so a person has to check them.
-- **The HUD.** The app's main window, with copy and paste (including files and pictures in the message box), a readable Workflows graph, and a taskbar icon with Triton's own name.
+- **The model, Triton V1.1,** plans the job.
+- **The harness** gives the model tools (files, CAD, simulation, pictures), runs them, feeds the results back and checks the work.
+- **The Triton engine,** our own build of llama.cpp, runs the model on your graphics cards.
 
-## Download
+Load the model in another program and you get chat, vision and code, but not the CAD builder or the app's tools.
 
-Get the files from the [Releases](../../releases) page.
+## What you can make with it
 
-| Platform | Release | File | SHA256 |
-|---|---|---|---|
-| Windows | v2.1.5 | `TritonChat-Setup.exe` | `bbf9ab7b5ea2b8619a1dd4b5a0716f013b6a43c53d47aa7a88c1749f84b03557` |
-| Linux (x86-64) | v2.1.5L | `Triton-Chat-2.1.5-x86_64.AppImage` | `b7b00851d30aed562f041c06a935a4d3c3b6ebb7e9ac19d2b5173bb9a832f731` |
-| Mac (Apple Silicon) | v2.1.5M | `Triton-2.1.5-mac-arm64.dmg` | `3d29f15cfabdea74bd71c2e52a483b19a70e09fccb1cefd57026fceb05b6a1bf` |
+- **CAD parts and assemblies** for 3D printing: it designs the parts, checks fits, runs a stress screen and writes a parts list. This is early work: check a design yourself before you print or use it.
+- **3D models and pictures:** make and edit pictures, colour manga, turn a picture into a 3D model.
+- **Stress checks:** a first screen of where a part is likely to be weak.
+- **Work on your files:** it reads, writes and repairs files, runs jobs with many steps and says what is still wrong.
+- **Workflows:** node graphs you build yourself or ask for in chat.
 
-The Mac release also has `Triton-2.1.5-mac-arm64.zip` (SHA256 `9ac6723f9146131427c21d32b088985d576b86ec1bd0a2b9b19ff4effd7f1038`), which the updater uses.
+## Our scores (not verified)
 
-Linux and Mac builds have their own release tags (an L or M at the end), so the Windows release stays the one marked Latest.
+Stellium's own small tests of Triton V1.1 on an RTX 5060 Ti 16 GB and an RTX 4060 Ti 16 GB, December 2026. Nobody outside Stellium has checked them.
 
-### Notes per platform
+| Task | Result |
+|---|---|
+| Coding as an agent, 9 tasks run twice | 18 of 18 (Triton v1: 16 of 18) |
+| Hard code tasks with 131k context | 15 of 15 |
+| Real chat prompts replayed: clean answer or valid tool call | 30 of 30 |
+| Understanding and answering in 12 languages | 24 of 24 |
+| Reading pictures (count, identity, angle, no false claims) | 4 of 4 |
+| Speed, one chat, with draft decoding | about 97 tokens a second |
 
-- **Windows:** run `TritonChat-Setup.exe`. The browser extension (Chrome or Brave) is for Windows only for now.
-- **Linux:** download the AppImage, `chmod +x` it, and run it. Add `--appimage-extract-and-run` if your system has no FUSE. You may need `libxkbfile1`.
-- **Mac:** download the `.dmg`, drag Triton to Applications, and right-click Open the first time. The app is not signed yet. It is built for Apple Silicon (arm64).
+We think Triton does better than most models of its size at building CAD, because of the app around it. This is not verified: we have not run other models through the same tests. The full tables, including what got worse, are on the model page.
 
-### System requirements
+## Things made with our models
 
-The release notes state only the platforms above (64-bit Windows, x86-64 Linux, Apple Silicon Mac). The Triton v1 model needs 21.7 GB for the weights and 0.9 GB for the vision projector, plus the context cache (see the model card). That test setup was two 16 GB GPUs with a 131072-token context; smaller setups were not measured.
+Renders from the Triton app's own CAD engine, unedited. These were made with Triton v1. The CAD builder has ready-made layouts for many common products, which the model picks and adjusts, so these show what the app can build rather than designs from a blank page. Passing the app's CAD check does not mean a design would work or print. New builds, with videos, are being made.
 
-## Install and update
+![Quadcopter](https://huggingface.co/STEL-LIUM/Triton-v1-GGUF/resolve/main/examples/01_quad5s.jpg)
 
-Updates install in the same folder Triton is already in. If you moved Triton to another drive or folder, it stays there.
-
-If you have REV 1.0.4 or later, Triton updates itself: restart Triton, and the update installs after a few minutes of not using it. Your chats and settings are kept. You can also run `/update` in the app.
-
-## Online mode and the access code
-
-Online mode lets you reach a Triton server from another device. It can ask for an access code, which you type once in a small popup inside Triton. Triton remembers it on that device. If you were not given a code, ask whoever runs the server you want to use.
-
-## The model
-
-Triton v1 is on Hugging Face: https://huggingface.co/STEL-LIUM/Triton-v1-GGUF
-
-It has the 4-bit GGUF (21.7 GB) and the vision projector (0.9 GB), ready for llama.cpp. In short, it is a good local model for chat, coding and tool-calling agents, and it is the model behind the CAD feature, which is still early. It does not beat large frontier models on hard maths or science code. On AIME 2026 (30 problems, one try each) it scored 50.0 percent. The model card lists the tests and the limits in full. All scores come from Stellium's own test runs.
-
-### Examples: Triton's own CAD builds
-
-These are renders of CAD products that Triton planned and built with the app's native CAD tools. The renders come from the app with no editing. They are early work, not finished engineering, and passing the CAD engine check does not certify that a design would work or print.
-
-![Quadcopter (quad5s)](https://huggingface.co/STEL-LIUM/Triton-v1-GGUF/resolve/main/examples/01_quad5s.jpg)
-
-*Quadcopter (quad5s): a four-motor quadcopter with catalogue parts (motors, propellers, flight-controller stand, battery, landing legs). 78 parts; passed Triton's CAD engine check with 0 errors and 0 warnings.*
+*Quadcopter: 78 parts, passed the CAD check with 0 errors and 0 warnings.*
 
 ![Mars rover](https://huggingface.co/STEL-LIUM/Triton-v1-GGUF/resolve/main/examples/02_mars_rover.jpg)
 
-*Mars rover: a six-wheel rocker-bogie rover with a body, solar panel and camera mast. 58 parts; passed the check with 0 errors and 0 warnings.*
+*Six-wheel Mars rover: 58 parts, passed the check with 0 errors and 0 warnings.*
 
-![Mars rover, front view](https://huggingface.co/STEL-LIUM/Triton-v1-GGUF/resolve/main/examples/03_mars_rover_front.jpg)
+![Gearbox, exploded view](https://huggingface.co/STEL-LIUM/Triton-v1-GGUF/resolve/main/examples/04_gearbox_exploded.jpg)
 
-*Mars rover, front view: the front view shows the rocker-bogie links joining the three wheels on each side. 58 parts; same build, passed the check.*
+*3D-printable gearbox, exploded view, with each part labelled as printed or bought.*
 
-![3D-printable gearbox, exploded view with labelled parts](https://huggingface.co/STEL-LIUM/Triton-v1-GGUF/resolve/main/examples/04_gearbox_exploded.jpg)
+The model has almost no built-in refusals: it refused 2 of 15 harmful test prompts. Do not put it in front of other people without a guard.
 
-*3D-printable gearbox, exploded view: Triton's best CAD build so far. A printed PETG barrel housing in two halves with input and output end covers, a 15-tooth pinion driving a 45-tooth gear, 608 bearings, E-clips, a dowel pin, M3 heat-set inserts with M3x12 cover screws, and an 8 mm steel output shaft. Every part is labelled as printed or bought.*
+## Get Triton
 
-## Coming next (2.1.6) - NOT RELEASED YET
+| | Triton Online | Triton Full App |
+|---|---|---|
+| Price (US dollars) | $25 a month or $125 for 6 months | $30 once |
+| Runs on | Stellium's graphics cards | your own computer |
+| What you get | text chat | 3D, images and CAD too |
+| Status | by invitation: apply on the website | not on sale yet; planned for Windows and Linux |
 
-These changes are finished on the development side but are not in any download yet. They may change before release.
+Apply and read more at https://stellium.club/triton/
 
-- No time limit on agent turns. Triton stops when it stalls or makes no progress, not on a clock.
-- Live status with time left, instead of the model name in the reply header.
-- A file finder, so Triton can find your files and folders faster.
-- An Outputs panel that lists your outputs, assets and models, with search and thumbnails.
-- A fix for an app crash.
-- A queue for up to 3 people at once on a shared Triton server.
-- Better CAD checks.
-- A check for 3D models.
-- Better manga colouring.
-- Your CAD builds are kept outside the install folder, so updates never remove them.
+With Online, your chat is processed on our graphics cards. With the Full App, your work stays on your computer. If Triton hits an error, it can send a short report with the error and the Triton version only: no chats, no files, no keys, no names.
 
-## Privacy
+## The model
 
-Triton runs on your own PC. When friends use a Triton server online, their chats are not saved. If Triton hits an error, it can send a short report with the error and the Triton version only: no chats, no files, no keys, no names.
+**Triton V1.1:** https://huggingface.co/STEL-LIUM/Triton-V1.1-GGUF
+
+It is Qwen4-35B-A3B (35B parameters, about 3B active per token, with vision) in a 3-bit file that fits on two 16 GB graphics cards. This release ships the "Uncensored" files that AtomicChat made from Qwen's model, unchanged. What Stellium adds is the app, the harness, the engine settings and the testing.
+
+The earlier model, Triton v1: https://huggingface.co/STEL-LIUM/Triton-v1-GGUF
 
 ## Licence and attribution
 
-Triton v1 (the model) is released under the Apache License 2.0. It is derived from works under Apache-2.0 and MIT; the full list and notices are in `NOTICE.md` in the model repository:
+Triton V1.1 is released under the Apache License 2.0. It comes from Qwen4-35B-A3B by the Qwen team (Apache-2.0), through AtomicChat's GGUF release.
+
+Triton v1 is released under the Apache License 2.0. It is a weight merge (merged, converted to GGUF and quantised to Q4_K_M) of:
 
 - Qwen3.6-35B-A3B by the Qwen team (Apache-2.0)
 - Qwen3.8-35B-A3B-Distill by Empero (Apache-2.0 as stated on its card)
 - KAT-Coder-V2.5-Dev by Kwaipilot (Apache-2.0)
 - Ornith-1.5-35B-A3B by ornith-ai (MIT)
 
-Changes made: weights merged, converted to GGUF, quantised to Q4_K_M. "Qwen", "Ornith" and other names belong to their owners; this is not an official release of any of those projects.
-
-See [LICENSE](LICENSE) in this repository for the app's licence terms.
+The full notices are in `NOTICE.md` in each model repository. "Qwen", "Ornith" and other names belong to their owners; this is not an official release of any of those projects. See [LICENSE](LICENSE) for the app's licence terms.
 
 ## Help
 
 Found a bug or want a feature? Open an [issue](../../issues).
 
-Triton is made by Stellium. Website: https://stellium.club
+Triton is made by Stellium.
