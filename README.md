@@ -75,6 +75,10 @@ Films of models built with the app's CAD tools, taken apart on screen. They are 
 
 *Four-cylinder engine: 106 parts, 0 errors and 0 overlaps in the app's parts check. [Full video (30 s, 1080p)](media/engine-4cyl_cutaway.mp4)*
 
+![V8 engine, taken apart](media/v8_cutaway.webp)
+
+*V8 engine: 119 parts, 0 errors and 0 overlaps in the app's parts check. Its valves do not move in this film. [Full video (30 s, 1080p)](media/v8_cutaway.mp4)*
+
 The model has almost no built-in refusals: it refused 2 of 15 harmful test prompts. Do not put it in front of other people without a guard.
 
 ## Get Triton
