@@ -59,6 +59,10 @@ Films of models built with the app's CAD tools, taken apart on screen. They are 
 
 *Double-wishbone suspension corner: 34 parts, 0 errors and 0 overlaps in the app's parts check. [Full video (27 s, 1080p)](media/suspension-corner_cutaway.mp4)*
 
+![Steering, taken apart](media/rack-and-pinion_cutaway.webp)
+
+*Rack-and-pinion steering: 27 parts, 0 errors and 0 overlaps in the app's parts check. [Full video (27 s, 1080p)](media/rack-and-pinion_cutaway.mp4)*
+
 The model has almost no built-in refusals: it refused 2 of 15 harmful test prompts. Do not put it in front of other people without a guard.
 
 ## Get Triton
