@@ -51,6 +51,10 @@ Films of models built with the app's CAD tools, taken apart on screen. They are 
 
 *Five-speed gearbox: 99 parts, 0 errors and 0 overlaps in the app's parts check. [Full video (30 s, 1080p)](media/gearbox_cutaway.mp4)*
 
+![Air compressor, taken apart](media/air-compressor_cutaway.webp)
+
+*Belt-driven air compressor: 40 parts, 0 errors and 0 overlaps in the app's parts check. [Full video (27 s, 1080p)](media/air-compressor_cutaway.mp4)*
+
 The model has almost no built-in refusals: it refused 2 of 15 harmful test prompts. Do not put it in front of other people without a guard.
 
 ## Get Triton
