@@ -6,7 +6,7 @@ Website: https://stellium.club
 
 ## Made in the Triton OS app
 
-The CAD models and pictures we show are made inside the Triton OS app, not by a model on its own. Three parts work together:
+The CAD models and pictures we show are made inside the Triton OS app, not by a model on its own. The films further down were designed by Claude using the app's CAD tools, not by Triton's model. Three parts work together:
 
 - **The model, Triton V1.1,** plans the job.
 - **The harness** gives the model tools (files, CAD, simulation, pictures), runs them, feeds the results back and checks the work.
@@ -37,21 +37,15 @@ Stellium's own small tests of Triton V1.1 on an RTX 5060 Ti 16 GB and an RTX 406
 
 We think Triton does better than most models of its size at building CAD, because of the app around it. This is not verified: we have not run other models through the same tests. The full tables, including what got worse, are on the model page.
 
-## Things made with our models
+## What the app's CAD tools can build
 
-Renders from the Triton app's own CAD engine, unedited. These were made with Triton v1. The CAD builder has ready-made layouts for many common products, which the model picks and adjusts, so these show what the app can build rather than designs from a blank page. Passing the app's CAD check does not mean a design would work or print. New builds, with videos, are being made.
+**Designed by Claude using the Triton app (preview), not by Triton's model.** It is a preview of what we are working toward Triton doing by itself. It does not do this today.
 
-![Quadcopter](https://huggingface.co/STEL-LIUM/Triton-v1-GGUF/resolve/main/examples/01_quad5s.jpg)
+Films of models built with the app's CAD tools, taken apart on screen. They are animations, not physics simulations. Passing the app's parts check does not mean a design would work: nothing here has been engineered for loads, built or tested. More films are being added.
 
-*Quadcopter: 78 parts, passed the CAD check with 0 errors and 0 warnings.*
+![Six-axis robot arm, taken apart](media/arm_cutaway.webp)
 
-![Mars rover](https://huggingface.co/STEL-LIUM/Triton-v1-GGUF/resolve/main/examples/02_mars_rover.jpg)
-
-*Six-wheel Mars rover: 58 parts, passed the check with 0 errors and 0 warnings.*
-
-![Gearbox, exploded view](https://huggingface.co/STEL-LIUM/Triton-v1-GGUF/resolve/main/examples/04_gearbox_exploded.jpg)
-
-*3D-printable gearbox, exploded view, with each part labelled as printed or bought.*
+*Six-axis robot arm: 200 parts, 0 errors and 0 overlaps in the app's parts check. [Full video (31 s, 1080p)](media/arm_cutaway.mp4)*
 
 The model has almost no built-in refusals: it refused 2 of 15 harmful test prompts. Do not put it in front of other people without a guard.
 
